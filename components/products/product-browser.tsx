@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import Link from "next/link";
 import { gsap, motionOk, ScrollTrigger } from "@/lib/gsap";
 import { groups, products } from "@/lib/products";
 import { scrollToElement } from "@/lib/scroll";
@@ -113,6 +114,11 @@ export function ProductBrowser() {
               <div className="self-start lg:sticky lg:top-40">
                 <SplitHeading className="text-5xl lg:text-6xl">{g.title}</SplitHeading>
                 <p className="mt-4 max-w-xs">{g.text}</p>
+                {g.id === "soya" && (
+                  <Link href="/soya-meat" className="mt-3 inline-block font-semibold underline decoration-turmeric decoration-2 underline-offset-4">
+                    Flavours and how to cook it
+                  </Link>
+                )}
               </div>
               {view === "packs" ? (
                 <ul className={cn("grid gap-x-4 gap-y-12 sm:gap-x-6 lg:gap-x-8 lg:gap-y-16", g.id === "spices" ? "grid-cols-1" : "grid-cols-2 xl:grid-cols-3")}>

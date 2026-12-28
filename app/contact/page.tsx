@@ -1,13 +1,19 @@
-import type { Metadata } from "next";
 import { EnquiryGuide } from "@/components/contact/enquiry-guide";
 import { MailIcon, PhoneIcon } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
 import { SplitHeading } from "@/components/split-heading";
 import { Button } from "@/components/ui/button";
 import { telUrl } from "@/lib/message";
 import { company } from "@/lib/products";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata = pageMeta({
+  title: "Contact and Wholesale Enquiries | Lakshan Food Products",
+  description:
+    "Order Lak Soya and other Lakshan products for your shop, supermarket or distribution business. Call, WhatsApp or email us in Manikkawa, Babaragahaela, Sri Lanka.",
+  path: "/contact",
+});
 
 const wrap = "mx-auto max-w-[88rem] px-5 lg:px-10";
 const row =
@@ -16,6 +22,7 @@ const row =
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Contact", "/contact")} />
       <section className="bg-wall pb-20 lg:pb-28">
         <div className={wrap}>
           <div className="pt-10 pb-8 lg:pt-12 lg:pb-10">

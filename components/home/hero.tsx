@@ -19,7 +19,7 @@ export function Hero() {
         </h1>
         <div className="mt-4 flex flex-col lg:mt-6 items-start justify-between gap-5 lg:flex-row lg:items-end">
           <p className="max-w-xl sm:text-xl">
-            We make Lak Soya, noodles, spices and tea in Manikkawa, and supply them to shops,
+            We make Lak Soya soya meat, noodles, spices and tea in Manikkawa, and supply them to shops,
             supermarkets and distributors.
           </p>
           <div className="flex flex-wrap gap-3">

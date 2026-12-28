@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEnquiry } from "@/lib/enquiry";
@@ -11,6 +12,7 @@ import { Pack } from "./pack";
 import { Button } from "./ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "./ui/sheet";
 import { byId } from "@/lib/products";
+import logo from "@/public/logo.png";
 
 const nav = [
   { href: "/", label: "Home", Icon: HomeIcon },
@@ -95,8 +97,8 @@ export function SiteHeader() {
         )}
       >
         <div className="mx-auto flex h-18 max-w-[88rem] items-center justify-between gap-6 px-5 lg:px-10">
-          <Link href="/" className="font-display text-[1.7rem] leading-none font-extrabold sm:text-3xl">
-            Lakshan <span className="font-medium">Food Products</span>
+          <Link href="/" className="shrink-0">
+            <Image src={logo} alt="Lakshan Food Products" sizes="7.5rem" loading="eager" className="h-15 w-auto" />
           </Link>
           <div className="hidden items-center gap-8 md:flex">
             <nav aria-label="Main" className="flex gap-8">
